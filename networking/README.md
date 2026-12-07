@@ -21,8 +21,6 @@ The physical FMR prototype uses UART within each sensing base, BLE from Base A t
 
 - Designed and simulated the complementary FMR network, including the addressing plan, routed interconnect, and placement of the FMR gateway and monitoring clients.
 
-The final report credits all three team members. This section records Ricardo's contribution without assigning exclusive ownership of individual router or switch configurations.
-
 ## Network Architecture
 
 | Layer | Packet Tracer implementation |
