@@ -158,13 +158,13 @@ With one radar, the expected target count was reported for **100%** of recorded 
 **Lateral error distribution (X)**
 
 <p align="center">
-  <img src="assets/x-error-distribution.svg" width="600" alt="Static X-error histogram and Gaussian reference">
+  <a href="assets/static-x-error-presentation.png"><img src="assets/static-x-error-presentation.png" width="460" alt="Static X-error histogram and Gaussian reference from the final presentation"></a>
 </p>
 
 **Forward error distribution (Y)**
 
 <p align="center">
-  <img src="assets/y-error-distribution.svg" width="600" alt="Static Y-error histogram and Gaussian reference">
+  <a href="assets/static-y-error-presentation.png"><img src="assets/static-y-error-presentation.png" width="460" alt="Static Y-error histogram and Gaussian reference from the final presentation"></a>
 </p>
 
 The coverage figure is the geometric union of two nominal radar sectors. Functional tests reported by the team exercised access decisions, acoustic alerts, optical interruptions, simultaneous detections, and operator modes. The held-out Kalman evaluation did not improve accepted-observation static RMSE over the raw radar baseline. [Methods, figures, and validation limits](validation/)

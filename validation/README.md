@@ -19,13 +19,13 @@ The spatial RMSE of all 10,146 regular static detections was **23.03 cm**. The p
 **Lateral error distribution (X)**
 
 <p align="center">
-  <img src="../assets/x-error-distribution.svg" width="600" alt="Static X-error histogram and Gaussian reference">
+  <a href="../assets/static-x-error-presentation.png"><img src="../assets/static-x-error-presentation.png" width="460" alt="Static X-error histogram and Gaussian reference from the final presentation"></a>
 </p>
 
 **Forward error distribution (Y)**
 
 <p align="center">
-  <img src="../assets/y-error-distribution.svg" width="600" alt="Static Y-error histogram and Gaussian reference">
+  <a href="../assets/static-y-error-presentation.png"><img src="../assets/static-y-error-presentation.png" width="460" alt="Static Y-error histogram and Gaussian reference from the final presentation"></a>
 </p>
 
 Mean X and Y errors were −10.35 cm and −10.07 cm. The corresponding variances were 225.72 cm² and 96.20 cm². Position-dependent bias and spatially varying error limit the use of one global correction.
