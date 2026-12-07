@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+coverage/
+.env
+.env.*
+*.local
+*.log
+
+# The original MP4 is distributed as a GitHub release asset.
+/media/FMR_Demo.mp4
