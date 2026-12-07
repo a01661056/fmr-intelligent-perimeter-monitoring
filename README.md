@@ -191,3 +191,5 @@ Future research could evaluate spatial calibration, probabilistic sensor fusion,
 - **Ricardo Morán Ávila** — STM32 firmware and FreeRTOS, protocol design, system architecture, radar characterization and signal analysis, application and decision engine, integration and coordination.
 - **Miguel Gómez Carmona** — ESP32 communications, protocol implementation on the ESP32 side, and sensor and actuator firmware for the three nodes.
 - **Felipe Gutiérrez Herrera** — PCB design and fabrication preparation, electronics assembly, mechanical design and integration, and current measurements.
+
+The team integrated and demonstrated the full system.
