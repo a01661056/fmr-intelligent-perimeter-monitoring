@@ -23,6 +23,7 @@ FMR was developed by a three-person team at Tecnológico de Monterrey, Campus Ci
 - Implemented radar detection-level fusion, spatiotemporal data association, multi-object tracking, motion prediction, short-term track recovery, and NFC-to-track association.
 - Developed the Node.js decision engine, event prioritization and notification handling, Firebase integration, React application, and Capacitor packaging for iOS.
 - Designed and ran radar characterization and integration tests, analyzed spatial error and signal statistics, evaluated Kalman filtering offline, and coordinated system integration across the team.
+- Designed and simulated an industrial network for FMR using IPv4 subnetting, static routing, DHCP, and PAT.
 
 ## System Architecture
 
@@ -52,6 +53,7 @@ The system has **five physical units and seven microcontrollers**. Each radar re
 | Communications | FMR-UART v2, FMR-BLE, BLE GATT, Wi-Fi, HTTPS/TLS |
 | Application and services | JavaScript, Node.js, Firebase Realtime Database, React, Vite, Capacitor, Xcode |
 | Engineering and validation | STM32CubeIDE, Arduino ESP32, EasyEDA Pro, Python, NumPy, and Matplotlib |
+| Complementary network design | Cisco Packet Tracer, IPv4 VLSM, Ethernet, Wi-Fi, serial routing, DHCP, and NAT/PAT |
 
 ## Real-Time Embedded Firmware
 
@@ -64,7 +66,9 @@ The radar uses USART1. An interrupt queues received bytes and signals the radar 
 | Below normal | NFC polling |
 | Low | Diagnostics |
 
-The final firmware enables preemption and time slicing. The priorities are taken from the final Base A task attributes. The excerpts illustrate task scheduling and event-driven acquisition. [STM32 source excerpts](firmware/)
+The final firmware enables preemption and time slicing. The priorities are taken from the final Base A task attributes. The excerpts illustrate task scheduling and event-driven acquisition. [STM32 source excerpts](firmware/stm32/)
+
+The [ESP32 source selections](firmware/esp32/) cover [Base A gateway](firmware/esp32/base-a/README.md), [Base B bridge](firmware/esp32/base-b/README.md), and [shared node firmware](firmware/esp32/perimeter-nodes/README.md). They show UART validation, BLE transport, Firebase over TLS, and local beam and actuator logic. Miguel Gómez Carmona implemented the ESP32 communication paths and node firmware.
 
 <table>
   <tr><th>Base electronics</th><th>Node electronics</th></tr>
@@ -125,6 +129,8 @@ The Node.js worker evaluates radar, identity, optical, acoustic, and operator ev
 
 React presents live tracks, device health, incidents, and command confirmation. Capacitor packages the same interface for iOS, including local alerts while the application is active. [Decision engine and application](docs/application-and-decision-engine.md)
 
+Selected original implementations are available for the [Node.js decision engine](application/decision-engine/), [React interface](application/react/), and [Capacitor iOS integration](application/ios/).
+
 <table>
   <tr><th>Shared web and iOS map</th><th>Map on iOS</th><th>Notification controls on iOS</th></tr>
   <tr>
@@ -133,6 +139,16 @@ React presents live tracks, device health, incidents, and command confirmation. 
     <td width="25%"><img src="assets/ios-notifications.png" alt="Notification settings running on iOS"></td>
   </tr>
 </table>
+
+## Complementary Industrial Network Design
+
+I designed and simulated an industrial IP network for integrating FMR's Wi-Fi gateway with a wired supervision station, mobile clients, and a simulated upstream service. The Cisco Packet Tracer case study demonstrates IPv4 VLSM, Ethernet and Wi-Fi, static routing over a serial interconnect, DHCP on the WAN, and NAT/PAT. The simulated server supported connectivity tests. The physical prototype uses its separate BLE and Firebase communications architecture.
+
+<p align="center">
+  <a href="networking/assets/logical-topology.png"><img src="networking/assets/logical-topology.png" width="650" alt="Original Cisco Packet Tracer topology with wired and wireless LANs, router serial transit, and a simulated DHCP and HTTP server"></a>
+</p>
+
+[Network case study, evidence, and Packet Tracer scenario](networking/)
 
 ## Experimental Validation
 
@@ -187,7 +203,10 @@ Future research could evaluate spatial calibration, probabilistic sensor fusion,
 | Directory | Contents |
 |---|---|
 | [assets](assets/) | Existing project photographs, extracted figure panels, and experimental graphics |
-| [firmware](firmware/) | Base A source excerpts for FreeRTOS, radar, audio, NFC, and UART |
+| [firmware/stm32](firmware/stm32/) | STM32WBA54 source excerpts for FreeRTOS, radar, audio, NFC, and UART |
+| [firmware/esp32](firmware/esp32/) | ESP32-C3 source selections for the two bases and three perimeter nodes |
+| [application](application/) | Original decision engine, React, and Capacitor iOS source selections |
+| [networking](networking/) | Industrial network case study, original evidence, and Packet Tracer scenario |
 | [tracking](tracking/) | Selected V7 perception code and runnable synthetic verification |
 | [docs](docs/) | Architecture, communications, and decision engine notes |
 | [validation](validation/) | Experimental methods, results, and interpretation |
